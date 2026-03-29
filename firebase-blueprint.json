@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "AgentProfile": {
+      "title": "AgentProfile",
+      "description": "A fictional agent profile for the database.",
+      "type": "object",
+      "properties": {
+        "codename": {
+          "type": "string",
+          "description": "The agent's codename."
+        },
+        "specialty": {
+          "type": "string",
+          "description": "The agent's specialty."
+        },
+        "backstory": {
+          "type": "string",
+          "description": "The agent's backstory."
+        },
+        "createdAt": {
+          "type": "timestamp",
+          "description": "When the profile was created."
+        },
+        "uid": {
+          "type": "string",
+          "description": "The user ID of the creator."
+        }
+      },
+      "required": ["codename", "specialty", "backstory", "createdAt", "uid"]
+    }
+  },
+  "firestore": {
+    "/agent_profiles/{profileId}": {
+      "schema": {
+        "$ref": "#/entities/AgentProfile"
+      },
+      "description": "Stores agent profiles."
+    }
+  }
+}
